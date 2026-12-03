@@ -23,7 +23,7 @@ test('Browserstack playwright demo', async ({ page }) => {
   expect(await checkbox2.isChecked()).toBe(false);
 
   await page.goto(baseUrl);
-  await page.getByRole('link', { name: 'Dropdown' }).click();
+  await page.getByRole('link', { name: 'Dropdown', exact: true }).click();
 
   const dropdown = page.locator('#dropdown');
   await dropdown.selectOption({ label: 'Option 1' });
